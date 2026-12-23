@@ -1,0 +1,92 @@
+# Tests the app and builds the Windows exe on GitHub's servers whenever the code is uploaded,
+# or when "Run workflow" is pressed on the Actions page. The finished exe is on the
+# "exe-latest" release.
+#
+# When a build fails, its log is also saved to the "build-log" branch of this repository, which git can download.
+name: Build exe
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'LICENSE']   # notes don't change the app
+  workflow_dispatch:
+
+permissions:
+  contents: write   # to put the exe on the release and save a failed build's log
+
+concurrency: build-exe
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install the build tools
+        run: pip install -r requirements.txt 2>&1 | tee -a build.log
+
+      - name: Test the app
+        timeout-minutes: 20
+        run: python -u tests/test_app.py 2>&1 | tee -a build.log
+
+      - name: Build the exe
+        run: |
+          pyinstaller --noconfirm --clean "Halachic Converter.spec" 2>&1 | tee -a build.log
+          cp "dist/Halachic Converter.exe" HalachicConverter.exe
+          python tools/third_party_licences.py THIRD-PARTY-LICENSES.txt 2>&1 | tee -a build.log
+
+      - name: Check that the exe starts
+        shell: pwsh
+        run: |
+          Start-Process ./HalachicConverter.exe
+          $title = ''
+          foreach ($i in 1..30) {
+            Start-Sleep 2
+            $title = (Get-Process HalachicConverter -ErrorAction SilentlyContinue).MainWindowTitle | Where-Object { $_ }
+            if ($title) { break }
+          }
+          "Exe window: '$title'" | Tee-Object -Append build.log
+          Get-Content "$env:APPDATA/JewishMeasurements/app.log" -ErrorAction SilentlyContinue | Tee-Object -Append build.log
+          Stop-Process -Name HalachicConverter -Force -ErrorAction SilentlyContinue
+          if ($title -notmatch 'Halachic|Converter') { exit 1 }
+
+      - name: Put it on the release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: exe-latest
+          EXE: HalachicConverter.exe
+        run: |
+          sum=$(sha256sum "$EXE" | cut -d' ' -f1)
+          gh release delete "$TAG" -y --cleanup-tag || true
+          gh release create "$TAG" "$EXE" THIRD-PARTY-LICENSES.txt LICENSE --title "Halachic Converter for Windows" --target "$GITHUB_SHA" \
+            --notes "Download **$EXE** below and open it. If Windows says it protected your PC, press **More info**, then **Run anyway**.
+
+          Copyright (C) 2026 Vibe-coder-12. All rights reserved; free for personal use. Caution: it hasn't been legally checked, and the author doesn't know whether any part of it infringes anyone's copyright or other rights. Use it at your own risk. The terms are in LICENSE below, and the licences of other people's parts are in THIRD-PARTY-LICENSES.txt.
+
+          SHA-256: \`$sum\`
+          Built from $GITHUB_SHA (run $GITHUB_RUN_NUMBER)."
+
+      - name: Save the log of a failed build on the build-log branch
+        if: failure()
+        run: |
+          [ -f build.log ] || echo "no build.log" > build.log
+          tail -n 800 build.log > build-log-tail.txt
+          git config user.name "build bot"
+          git config user.email "build-bot@users.noreply.github.com"
+          git checkout --orphan build-log
+          git rm -rf --cached . > /dev/null
+          git add -f build-log-tail.txt
+          git commit -m "Log of failed build $GITHUB_RUN_ID"
+          git push -f origin build-log

@@ -1,0 +1,13 @@
+# Built by PyInstaller - rebuilt from the code, so not tracked
+build/
+dist/
+*.exe
+*.7z
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Word temporary files while a document is open
+~$*
+~WRL*.tmp
