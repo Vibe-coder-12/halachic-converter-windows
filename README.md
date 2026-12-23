@@ -33,11 +33,6 @@ You may download the finished program and run it for your own personal use, free
 code is here to be read; it may not be copied, changed, shared or reused without written
 permission. The full terms are in [LICENSE](LICENSE).
 
-**Caution:** this program has not been legally checked. The author does not know whether any part
-of it, or the information and online services it uses, infringes anyone's copyright or other
-rights, and makes no promise that it doesn't. You use it at your own risk. If you think something
-here infringes your rights, please write to Kaplin.Halachic.Converter@outlook.com.
-
 Libraries and fonts made by other people stay under their own licences. They are listed in
 `THIRD-PARTY-LICENSES.txt` on the
 [release page](https://github.com/Vibe-coder-12/halachic-converter-windows/releases/tag/exe-latest).

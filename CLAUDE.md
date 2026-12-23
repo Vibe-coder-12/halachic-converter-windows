@@ -41,7 +41,7 @@ Every push to `main` runs `.github/workflows/build-exe.yml` on a Windows machine
 
 ## Licence
 
-All rights reserved, with a caution that nobody has checked whether the app infringes anyone's rights (`LICENSE`, `README.md` and the release notes). Parts made by others keep their own licences: `tools/third_party_licences.py` collects them into `THIRD-PARTY-LICENSES.txt`, which goes on the release beside the exe. A new library must allow use in a program that isn't open source (not GPL), and must be added to `PACKAGES` there.
+All rights reserved, with free personal use of the finished app (`LICENSE`, `README.md` and the release notes). Parts made by others keep their own licences: `tools/third_party_licences.py` collects them into `THIRD-PARTY-LICENSES.txt`, which goes on the release beside the exe. A new library must allow use in a program that isn't open source (not GPL), and must be added to `PACKAGES` there.
 
 ## Architecture
 

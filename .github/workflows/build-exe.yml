@@ -73,7 +73,7 @@ jobs:
           gh release create "$TAG" "$EXE" THIRD-PARTY-LICENSES.txt LICENSE --title "Halachic Converter for Windows" --target "$GITHUB_SHA" \
             --notes "Download **$EXE** below and open it. If Windows says it protected your PC, press **More info**, then **Run anyway**.
 
-          Copyright (C) 2026 Vibe-coder-12. All rights reserved; free for personal use. Caution: it hasn't been legally checked, and the author doesn't know whether any part of it infringes anyone's copyright or other rights. Use it at your own risk. The terms are in LICENSE below, and the licences of other people's parts are in THIRD-PARTY-LICENSES.txt.
+          Copyright (C) 2026 Vibe-coder-12. All rights reserved; free for personal use. The terms are in LICENSE below, and the licences of other people's parts are in THIRD-PARTY-LICENSES.txt.
 
           SHA-256: \`$sum\`
           Built from $GITHUB_SHA (run $GITHUB_RUN_NUMBER)."
