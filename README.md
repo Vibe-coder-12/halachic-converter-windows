@@ -1,7 +1,26 @@
 # Halachic Converter for Windows
 
-Converts halachic measures and coins, with the opinions side by side, in English and Hebrew.
-Coins are also valued at the current silver price. Written in Python with CustomTkinter.
+Converts halachic measures and coins into modern units, with the opinions side by side, in English
+and Hebrew. It is a small Windows program that opens in its own window.
+
+## What it does
+
+- **Length, area, volume and weight:** choose a unit, such as an amah, tefach, reviis, beis seoh or
+  dinnar, type an amount, and see it in metric or imperial units.
+- **Several opinions together:** lengths, areas and volumes are shown according to R' Chaim Noeh and
+  the Chazon Ish. One switch adds the Rambam (R' Beinish), Igros Moishe, Noda Beyehuda and Chasam
+  Sofer. Weights and coins follow Rashi, the Rif or the accepted shiur.
+- **Coins:** see how much silver is in a coin, from a perutah to a kikar, and what it is worth at the
+  current silver price in pounds, dollars, euros or shekels.
+- **Halachic equivalents:** see how the chosen unit compares with the other halachic units.
+- **Converter:** convert in either direction, from halachic to modern units or back, or between two
+  units of the same kind.
+- **Calculator:** click any number in a result to copy it or send it to the built-in calculator,
+  which keeps a history.
+- **Hebrew names:** one switch shows the halachic units and opinions in Hebrew.
+
+It remembers the tab and choices you last used. It uses the internet only to get the silver price and
+exchange rates, and uses the last saved prices when there is no connection.
 
 ## Download
 
